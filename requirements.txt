@@ -5,3 +5,5 @@ scipy
 rapidfuzz
 matplotlib
 seaborn
+lime
+shap

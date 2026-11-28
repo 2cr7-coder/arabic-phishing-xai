@@ -1,0 +1,81 @@
+{
+  "dataset_name": "Kanaan-style Arabic Phishing/Spam Email Benchmark (Kaggle)",
+  "provenance_status": "Exact Kaggle dataset URL/license to be recorded in final register; raw CSV excluded from GitHub",
+  "audit_counts": {
+    "raw_sha256": "d5eb4c4e9b6cc1feb3b28d871f8e4a5f820d4717624f8d09b7ca3b8dd703e1e7",
+    "n_raw": 1250,
+    "exact_duplicates_raw": 33,
+    "conflict_texts": 0,
+    "conflict_rows_dropped": 0,
+    "n_final": 1217,
+    "phishing": 237,
+    "legit": 980,
+    "near_dup_threshold": 90,
+    "n_groups": 1211,
+    "max_group_size": 2,
+    "near_pairs": 6,
+    "near_pairs_cross_label": 0,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_folds": 5
+  },
+  "by_class": {
+    "legitimate": {
+      "count": 980,
+      "len_mean": 70.2,
+      "len_min": 5,
+      "len_p25": 34,
+      "len_median": 56,
+      "len_p75": 98,
+      "len_p95": 153,
+      "len_max": 732,
+      "url_count": 4,
+      "url_pct": 0.41,
+      "at_symbol_pct": 0.2,
+      "latin_pct": 22.76,
+      "digit_pct": 12.86
+    },
+    "phishing": {
+      "count": 237,
+      "len_mean": 864.1,
+      "len_min": 100,
+      "len_p25": 431,
+      "len_median": 638,
+      "len_p75": 1096,
+      "len_p95": 2287,
+      "len_max": 3124,
+      "url_count": 61,
+      "url_pct": 25.74,
+      "at_symbol_pct": 19.41,
+      "latin_pct": 72.15,
+      "digit_pct": 85.65
+    }
+  },
+  "length_overlap_counts": {
+    "0_to_200": {
+      "total": 982,
+      "legit": 969,
+      "phishing": 13
+    },
+    "100_to_350": {
+      "total": 280,
+      "legit": 235,
+      "phishing": 45
+    },
+    "150_to_500": {
+      "total": 133,
+      "legit": 55,
+      "phishing": 78
+    },
+    "201_to_10000": {
+      "total": 235,
+      "legit": 11,
+      "phishing": 224
+    }
+  }
+}

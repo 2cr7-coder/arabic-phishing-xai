@@ -1,4 +1,6 @@
-__pycache__/ 
-.venv/ 
-data/raw/ 
-*.csv 
+__pycache__/
+.venv/
+data/raw/
+*.csv
+!configs/split_manifest.csv
+reports/

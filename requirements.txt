@@ -1,6 +1,7 @@
-pandas 
-numpy 
-scikit-learn 
-thefuzz 
-matplotlib 
-seaborn 
+pandas
+numpy
+scikit-learn
+scipy
+rapidfuzz
+matplotlib
+seaborn

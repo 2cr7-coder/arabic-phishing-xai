@@ -1,0 +1,23 @@
+{
+  "raw_sha256": "d5eb4c4e9b6cc1feb3b28d871f8e4a5f820d4717624f8d09b7ca3b8dd703e1e7",
+  "n_raw": 1250,
+  "exact_duplicates_raw": 33,
+  "conflict_texts": 0,
+  "conflict_rows_dropped": 0,
+  "n_final": 1217,
+  "phishing": 237,
+  "legit": 980,
+  "near_dup_threshold": 90,
+  "n_groups": 1211,
+  "max_group_size": 2,
+  "near_pairs": 6,
+  "near_pairs_cross_label": 0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_folds": 5
+}

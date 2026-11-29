@@ -8,3 +8,4 @@ seaborn
 lime
 shap
 streamlit
+pytest

@@ -1,0 +1,22 @@
+<section id="taxonomy">
+<p class="eyebrow">إيه اللي بنولّده</p>
+<h2>11 نوع رسالة × 3 نطاقات طول</h2>
+<div class="row" style="align-items:stretch;">
+<div class="card in" style="--i:0;">
+<p class="tag">فيشنج · 6 أنواع</p>
+<p class="label">احتيال 419 · تنبيه حساب مزيف · جائزة وهمية · وظيفة أو استثمار وهمي · انتحال شخصية · شحنة وهمية <b>(zero-shot)</b></p>
+</div>
+<div class="card in" style="--i:1;">
+<p class="tag-blue">سليم · 5 أنواع</p>
+<p class="label">رسالة شخصية · بريد عمل · إشعار بنكي حقيقي · طلب شراء أو فاتورة · نشرة أو دعوة <b>(الأربعة الأخيرة zero-shot)</b></p>
+</div>
+</div>
+<div class="row" style="align-items:stretch;">
+<div class="card in" style="--i:2;"><h3>قصير</h3><p class="label">40 لـ 200 حرف</p></div>
+<div class="card in" style="--i:3;"><h3>متوسط</h3><p class="label">200 لـ 600 حرف</p></div>
+<div class="card in" style="--i:4;"><h3>طويل</h3><p class="label">600 لـ 1500 حرف</p></div>
+</div>
+<p class="note">Zero-shot يعني من وصف النوع بس من غير أمثلة، لأن البيانات الأصلية مفيهاش ولا إيميل شغل ولا إشعار بنكي ولا فاتورة.</p>
+<div class="foot"><span>src/augment/taxonomy.py · notebooks/08_select_seeds.py</span><span class="pg"></span></div>
+<aside>الأنواع دي اخترناها عشان تغطي الفيشنج الحديث، مش بس احتيال 419. الأمثلة اتاخدت من الـ dataset بس. البحث بالكلمات المفتاحية طلّع نتايج غلط، فراجعت الأمثلة واخترت الأنواع الصغيرة يدوي. وخمس أنواع ملهاش أي مثال في البيانات، فاتولّدت من الوصف بس.</aside>
+</section>

@@ -1,0 +1,58 @@
+{
+  "generated": 2571,
+  "after_length": 2501,
+  "after_script": 2491,
+  "after_no_links": 2490,
+  "after_dedup_vs_real": 2490,
+  "after_dedup_synthetic": 2482,
+  "inter_judge": {
+    "pilot_cross_groq": {
+      "n": 92,
+      "label_agreement": 0.8478,
+      "other_judge_matches_intended_label": 0.8478,
+      "realism_spearman": 0.45
+    },
+    "gemini_3.5_flash": {
+      "n": 95,
+      "label_agreement": 0.9474,
+      "other_judge_matches_intended_label": 0.9474,
+      "realism_spearman": 0.783
+    }
+  },
+  "judged": 2482,
+  "judge_agreement": 0.9488,
+  "judge_agreement_by_generator_class": {
+    "gptoss|legit": 0.9386,
+    "gptoss|phish": 0.9139,
+    "qwen|legit": 0.975,
+    "qwen|phish": 0.9596
+  },
+  "after_label_check": 2355,
+  "after_fluency": 2327,
+  "after_realism": 2096,
+  "final": 1672,
+  "final_by_class_bucket": {
+    "legit|long": 278,
+    "legit|medium": 268,
+    "legit|short": 290,
+    "phish|long": 284,
+    "phish|medium": 262,
+    "phish|short": 290
+  },
+  "final_by_generator": {
+    "qwen": 1048,
+    "gptoss": 624
+  },
+  "final_mean_len": {
+    "legit": 405.1,
+    "phish": 405.8
+  },
+  "final_mean_realism": 7.73,
+  "zero_shot_share": 0.478,
+  "passed_quality_by_generator_class": {
+    "gptoss|legit": 344,
+    "gptoss|phish": 522,
+    "qwen|legit": 624,
+    "qwen|phish": 606
+  }
+}

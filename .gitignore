@@ -3,4 +3,30 @@ __pycache__/
 data/raw/
 *.csv
 !configs/split_manifest.csv
-reports/
+reports/# --- added with Turki's synthetic-data work ---
+# --- Python / tooling caches (rebuilt automatically) ---
+*.py[cod]
+.pytest_cache/
+# --- Data: the Kanaan dataset is not ours to redistribute; synthetic data stays local ---
+data/seeds/
+data/synthetic/
+*.jsonl
+# --- Run logs (console copies of runs; the numbers live in results/*.json) ---
+*.log
+# --- Duplicate of results/figures (preview.html now reads results/figures directly) ---
+presentation/figs/
+# --- Secrets: API keys live in a file outside the project; never commit one by mistake ---
+.env
+.env.*
+env
+*.env
+*secret*
+*api_key*
+*apikey*
+# --- Editor / OS clutter ---
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+# --- From main (team): the split manifest is tracked despite *.csv; reports/ is force-added by hand ---

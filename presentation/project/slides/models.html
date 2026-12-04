@@ -1,0 +1,14 @@
+<section id="models">
+<p class="eyebrow">اختيار الموديلات (Pilot)</p>
+<h2>جرّبنا 4 موديلات قبل التوليد الكامل، واخترنا اتنين من عيلتين مختلفتين</h2>
+<table style="font-size:30px;">
+<tr><th style="width:26%;">الموديل</th><th style="width:30%;">التزام الطول (قصير / متوسط / طويل)</th><th style="width:28%;">العربي</th><th style="width:16%;">القرار</th></tr>
+<tr><td>gpt-oss-120b (OpenAI)</td><td>100% / 100% / 60%</td><td>فصحى طبيعية وسليمة</td><td>مولّد ✓</td></tr>
+<tr><td>Qwen 3.8 27B (Alibaba)</td><td>100% / 100% / 80%</td><td>جيد، أخطاء نحوية قليلة</td><td>مولّد ✓</td></tr>
+<tr><td>ALLaM 2 7B</td><td>30% / 38% / 0%</td><td>جمل مكسورة، وJSON بيفشل</td><td>مرفوض</td></tr>
+<tr><td>Gemini 3.8 Flash</td><td>غير متاح</td><td>كان بيرجع 503 طول اليوم</td><td>مرفوض</td></tr>
+</table>
+<p class="lead">كل مولّد بيكتب الفئتين وكل الأطوال بنفس النسبة، عشان أسلوب الموديل نفسه ميبقاش علامة على الفئة.</p>
+<div class="foot"><span>notebooks/09_generate_synthetic.py --mode pilot</span><span class="pg"></span></div>
+<aside>قبل ما نولّد آلاف الرسايل، عملنا تجربة صغيرة على كل موديل. ALLaM، رغم إنه متخصص في العربي، مكانش بيلتزم بالطول خالص. Gemini كان عليه ضغط عالي ومردّش. فاخترنا gpt-oss و Qwen. وكونهم من شركتين مختلفتين مهم، عشان لو الموديل المصنّف اتعلّم أسلوب مولّد معين، نقدر نكشف ده في تجربة G.</aside>
+</section>

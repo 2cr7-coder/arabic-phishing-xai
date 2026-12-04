@@ -9,3 +9,6 @@ lime
 shap
 streamlit
 pytest
+google-genai
+groq
+python-dotenv

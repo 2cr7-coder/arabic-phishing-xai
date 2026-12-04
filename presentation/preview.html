@@ -1,0 +1,324 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..800&family=Noto+Sans+Arabic:wght@400..700&display=swap">
+<style>:root {
+  --ink: #14213D;
+  --body: #3D4556;
+  --muted: #5F6676;
+  --paper: #FCFCFB;
+  --paper2: #F1EFE8;
+  --accent: #B9471B;
+  --accent-bright: #EB6834;
+  --blue: #2A78D6;
+  --night: #14213D;
+  --night-text: #F2F1EC;
+  --night-body: #C9D1E0;
+  --night-accent: #F29A70;
+}
+section {
+  counter-increment: page;
+  padding: 128px 128px 160px;
+  background: var(--paper);
+  color: var(--ink);
+  direction: rtl;
+  text-align: right;
+  font-family: 'Noto Sans Arabic', Tahoma, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  box-sizing: border-box;
+}
+section.dark { background: var(--night); color: var(--night-text); }
+section.tint { background: var(--paper2); }
+h1, h2, h3 { font-family: 'Cairo', Tahoma, sans-serif; color: var(--ink); }
+h1 { font-size: 96px; font-weight: 800; line-height: 1.2; }
+h2 { font-size: 64px; font-weight: 700; line-height: 1.25; }
+h3 { font-size: 40px; font-weight: 700; line-height: 1.3; }
+.dark h1, .dark h2, .dark h3 { color: var(--night-text); }
+p { font-size: 32px; line-height: 1.6; color: var(--body); }
+.dark p { color: var(--night-body); }
+.eyebrow { font-family: 'Cairo', Tahoma, sans-serif; font-size: 28px; font-weight: 700; color: var(--accent); }
+.dark .eyebrow { color: var(--night-accent); }
+.lead { font-size: 40px; line-height: 1.55; color: var(--body); }
+.dark .lead { color: var(--night-body); }
+.row { display: flex; flex-direction: row; gap: 40px; }
+.col { display: flex; flex-direction: column; gap: 24px; flex: 1; }
+.card { flex: 1; background: var(--paper2); border-radius: 16px; padding: 40px; display: flex; flex-direction: column; gap: 12px; }
+.tint .card { background: var(--paper); }
+.dark .card { background: #1F2E52; }
+.card .num { font-family: 'Cairo', Tahoma, sans-serif; font-size: 96px; font-weight: 800; line-height: 1.1; color: var(--accent); }
+.dark .card .num { color: var(--night-accent); }
+.card .num-blue { font-family: 'Cairo', Tahoma, sans-serif; font-size: 96px; font-weight: 800; line-height: 1.1; color: var(--blue); }
+.card .label { font-size: 28px; line-height: 1.5; color: var(--body); }
+.dark .card .label { color: var(--night-body); }
+.hero { font-family: 'Cairo', Tahoma, sans-serif; font-size: 240px; font-weight: 800; line-height: 1; color: var(--accent); }
+.dark .hero { color: var(--night-accent); }
+.fig { width: 1664px; height: 540px; object-fit: contain; }
+.fig-half { width: 900px; height: 560px; object-fit: contain; }
+.quote { font-size: 30px; line-height: 1.7; color: var(--ink); background: var(--paper2); border-radius: 16px; padding: 32px 40px; }
+.tag { font-family: 'Cairo', Tahoma, sans-serif; font-size: 26px; font-weight: 700; color: var(--accent); }
+.tag-blue { font-family: 'Cairo', Tahoma, sans-serif; font-size: 26px; font-weight: 700; color: #1F5FAD; }
+.note { font-size: 26px; line-height: 1.5; color: var(--muted); }
+.dark .note { color: var(--night-body); }
+.foot { position: absolute; bottom: 64px; left: 128px; width: 1664px; font-size: 24px; color: var(--muted); display: flex; justify-content: space-between; }
+.dark .foot { color: var(--night-body); }
+.foot .pg::after { content: counter(page); }
+.box { background: var(--paper); border: 2px solid #D9D6CC; border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center; }
+.box .bt { font-family: 'Cairo', Tahoma, sans-serif; font-size: 30px; font-weight: 700; color: var(--ink); text-align: center; }
+.box .bs { font-size: 24px; color: var(--muted); text-align: center; line-height: 1.4; }
+.box-accent { background: #FBE9E0; border: 2px solid var(--accent-bright); border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center; }
+.box-accent .bt { font-family: 'Cairo', Tahoma, sans-serif; font-size: 30px; font-weight: 700; color: var(--ink); text-align: center; }
+.box-accent .bs { font-size: 24px; color: var(--body); text-align: center; line-height: 1.4; }
+table { font-size: 28px; color: var(--body); width: 100%; }
+.dark table { color: var(--night-body); }
+ul { font-size: 32px; line-height: 1.6; color: var(--body); }
+.dark ul { color: var(--night-body); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.in { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+body { margin:0; background:#888; counter-reset: page; }
+.frame { width:1920px; height:1080px; position:relative; overflow:hidden; outline:4px solid red; margin-bottom:40px; }
+.frame > section { width:1920px; height:1080px; position:relative; margin:0; }
+p, h1, h2, h3, ul { margin:0; }
+x-shape { display:block; clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%); transform: scaleX(-1); }
+.in { animation:none; }
+</style></head><body><div class="frame" id="f-cover"><section id="cover" class="dark" style="justify-content:center;">
+<p class="eyebrow">مشروع التخرج · جزء الـ LLMs والـ Few-Shot والبيانات الصناعية</p>
+<h1 style="width:1500px;">دقة 99% بتقيس إيه؟<br>كسر تحيّز الطول في بيانات الفيشنج العربية</h1>
+<p class="lead" style="width:1400px;">بنولّد رسايل عربية بـ LLM ونتحكم في نوعها وطولها، عشان نعرف المصنّف بيقرا المحتوى ولا بيعدّ الحروف.</p>
+<p class="note">[أسماء الفريق] · [اسم المشرف] · ديسمبر 2026</p>
+<aside hidden>نبدأ بسؤال: الورقة اللي بنراجعها بتقول إن SVM جاب 99% على بيانات فيشنج عربية. إحنا لقينا إن الرقم ده جاي من حاجة تانية خالص غير فهم المحتوى. الجزء ده من المشروع بيستخدم نماذج لغوية كبيرة عشان يولّد بيانات تكشف ده وتصلّحه.</aside>
+</section>
+</div><div class="frame" id="f-problem"><section id="problem">
+<p class="eyebrow">نقطة البداية</p>
+<h2>ورقة Kanaan: SVM بيكشف الفيشنج العربي بدقة 99%</h2>
+<div class="row" style="flex:1; align-items:stretch;">
+<div class="card in" style="--i:0;"><p class="num">1250</p><p class="label">رسالة عربية في الـ dataset المنشورة: 250 فيشنج و1000 سليمة (1217 بعد حذف المكرر)</p></div>
+<div class="card in" style="--i:1;"><p class="num">856</p><p class="label">حرف متوسط طول رسالة الفيشنج، وأغلبها رسايل احتيال 419 مترجمة من الإنجليزي</p></div>
+<div class="card in" style="--i:2;"><p class="num-blue">70</p><p class="label">حرف متوسط طول الرسالة السليمة، وأغلبها رسايل SMS ودردشة مترجمة</p></div>
+</div>
+<p class="lead">السؤال: الموديل اتعلّم يعرف الاحتيال، ولا اتعلّم يفرّق بين رسالة طويلة ورسالة قصيرة؟</p>
+<div class="foot"><span>المصدر: سكريبت 01 على بيانات Kanaan</span><span class="pg"></span></div>
+<aside hidden>البيانات فيها نوعين مختلفين جداً عن بعض. الفيشنج كله تقريباً رسايل احتيال نيجيري طويلة، والسليم رسايل SMS قصيرة. يعني الفرق بين الفئتين مش بس في المحتوى، في الشكل كمان. والسؤال اللي اشتغلنا عليه: الدقة العالية دي جاية منين؟</aside>
+</section>
+</div><div class="frame" id="f-discovery"><section id="discovery">
+<p class="eyebrow">الاكتشاف · من غير ما نقرا ولا كلمة</p>
+<h2>قاعدة «أطول من 200 حرف = فيشنج» بتجيب 98.1%</h2>
+<img class="fig" src="../results/figures/fig1_length_real.png" alt="توزيع طول الرسايل في البيانات الأصلية: السليم كله تقريباً تحت 200 حرف والفيشنج فوقها">
+<div class="foot"><span>المصدر: سكريبت 02 · المحور الأفقي لوغاريتمي</span><span class="pg"></span></div>
+<aside hidden>الرسم ده توزيع الطول للفئتين. الأزرق السليم والبرتقالي الفيشنج. الخط المتقطع عند 200 حرف تقريباً بيفصلهم تماماً. يعني أي موديل هيلاقي الطريق السهل ده الأول. وده معناه إن دقة 99% مش دليل إن الموديل فاهم الاحتيال.</aside>
+</section>
+</div><div class="frame" id="f-evidence"><section id="evidence">
+<p class="eyebrow">الدليل</p>
+<h2>تلات علامات إن الموديل بيعتمد على الشكل مش المعنى</h2>
+<div class="row" style="flex:1; align-items:stretch;">
+<div class="card in" style="--i:0;"><p class="num">25</p><h3>رسالة بس بتكسر القاعدة</h3><p class="label">11 سليمة طويلة و14 فيشنج قصيرة من 1217. يعني البيانات مفيهاش تقريباً أي مثال يعلّم الموديل غير الطول.</p></div>
+<div class="card in" style="--i:1;"><p class="num">0.85</p><h3>من أول 30 حرف بس</h3><p class="label">لما قصّينا كل رسالة لأول 30 حرف، الـ macro-F1 فضل 0.85. أول سطر بيكشف نوع الرسالة (ترجمة 419 ولا SMS).</p></div>
+<div class="card in" style="--i:2;"><p class="num">2E</p><h3>أقوى «كلمات» الفيشنج</h3><p class="label">دولار، مليون، و2E و2C: دول بقايا ترميز لينكات (%2E = نقطة) مش كلام. اتصلحوا في 133 صف.</p></div>
+</div>
+<div class="foot"><span>المصدر: سكريبتات 03 و04 و05</span><span class="pg"></span></div>
+<aside hidden>تلات تجارب بتأكد نفس الفكرة. الأولى إن الحالات اللي بتكسر قاعدة الطول قليلة جداً. التانية إن الموديل بيعرف الفئة من أول 30 حرف. التالتة إن أقوى الكلمات فيها شوائب ترميز. ملحوظة: الرقم 20 اللي كان ظاهر في الكلمات القوية طلع مش شائبة، ده نسبة 20% اللي المحتال بيعرضها.</aside>
+</section>
+</div><div class="frame" id="f-idea"><section id="idea" class="dark" style="justify-content:center;">
+<p class="eyebrow">فكرة الحل</p>
+<h1 style="width:1600px;">نولّد بالظبط الرسايل اللي ناقصة:<br>فيشنج قصير، وسليم طويل، بنفس الكمية</h1>
+<p class="lead" style="width:1450px;">لو الطولين موجودين في الفئتين بنفس النسبة، الطول يبطّل يقول حاجة، والموديل يضطر يقرا المحتوى. وبنستخدم الرسايل المولّدة كمان كاختبار: هل موديل الـ 98% بيعرف رسايل احتيال من أنواع حديثة؟</p>
+<aside hidden>دي الفكرة كلها في جملة. البيانات الأصلية ناقصها نوعين من الرسايل. بدل ما نجمعهم يدوي، بنطلب من نموذج لغوي يكتبهم، مع أمثلة من البيانات نفسها عشان يقلّد الأسلوب. والرسايل دي بتخدمنا في حاجتين: تدريب أحسن، واختبار أصعب.</aside>
+</section>
+</div><div class="frame" id="f-pipeline"><section id="pipeline">
+<p class="eyebrow">الطريقة</p>
+<h2>من 1217 رسالة حقيقية لبيانات صناعية متوازنة في الطول</h2>
+<div class="col" style="flex:1; justify-content:center; gap:56px;">
+<div class="row" style="align-items:center; gap:24px;">
+<div class="box in" style="--i:0; width:330px;"><p class="bt">1 · البيانات الأصلية</p><p class="bs">1217 رسالة بعد التنضيف وحذف المكرر</p></div>
+<x-shape kind="arrow-left" style="background:#B9471B; width:56px; height:28px;"></x-shape>
+<div class="box in" style="--i:1; width:330px;"><p class="bt">2 · الأمثلة (Seeds)</p><p class="bs">942 مثال لـ 11 نوع، اخترت الصغيرة يدوي</p></div>
+<x-shape kind="arrow-left" style="background:#B9471B; width:56px; height:28px;"></x-shape>
+<div class="box in" style="--i:2; width:330px;"><p class="bt">3 · Prompt</p><p class="bs">النوع + نطاق الطول + 3 أمثلة، Temperature 0.8</p></div>
+<x-shape kind="arrow-left" style="background:#B9471B; width:56px; height:28px;"></x-shape>
+<div class="box-accent in" style="--i:3; width:330px;"><p class="bt">4 · مولّدين</p><p class="bs">gpt-oss-120b (OpenAI) و Qwen 3.8 (Alibaba)</p></div>
+</div>
+<div class="row" style="align-items:center; gap:24px;">
+<div class="box-accent in" style="--i:4; width:440px;"><p class="bt">5 · الفلترة</p><p class="bs">الطول · التشابه مع الحقيقي · Judge أعمى (Gemini من Google، عيلة تالتة)</p></div>
+<x-shape kind="arrow-left" style="background:#B9471B; width:56px; height:28px;"></x-shape>
+<div class="box in" style="--i:5; width:440px;"><p class="bt">6 · موازنة الطول</p><p class="bs">نفس عدد الفيشنج والسليم في كل شريحة طول، لكل مولّد</p></div>
+<x-shape kind="arrow-left" style="background:#B9471B; width:56px; height:28px;"></x-shape>
+<div class="box in" style="--i:6; width:440px;"><p class="bt">7 · التقييم</p><p class="bs">تدريب على أصلي + صناعي، واختبار على الأصلي بس</p></div>
+</div>
+</div>
+<div class="foot"><span>الكود: notebooks/08 لحد 12 و src/augment</span><span class="pg"></span></div>
+<aside hidden>دي الخطوات من الأول للآخر. أهم نقطتين: أولاً، المولّد مش هو اللي بيحكم على رسايله، في موديل تالت من Google بيقيّم من غير ما يعرف التسمية. ثانياً، في التقييم بنختبر على رسايل حقيقية بس، وبنشيل من التدريب أي رسالة اتولّدت من مثال موجود في الاختبار، عشان ميحصلش تسريب زي اللي حصل في ورقة الـ Few-Shot.</aside>
+</section>
+</div><div class="frame" id="f-taxonomy"><section id="taxonomy">
+<p class="eyebrow">إيه اللي بنولّده</p>
+<h2>11 نوع رسالة × 3 نطاقات طول</h2>
+<div class="row" style="align-items:stretch;">
+<div class="card in" style="--i:0;">
+<p class="tag">فيشنج · 6 أنواع</p>
+<p class="label">احتيال 419 · تنبيه حساب مزيف · جائزة وهمية · وظيفة أو استثمار وهمي · انتحال شخصية · شحنة وهمية <b>(zero-shot)</b></p>
+</div>
+<div class="card in" style="--i:1;">
+<p class="tag-blue">سليم · 5 أنواع</p>
+<p class="label">رسالة شخصية · بريد عمل · إشعار بنكي حقيقي · طلب شراء أو فاتورة · نشرة أو دعوة <b>(الأربعة الأخيرة zero-shot)</b></p>
+</div>
+</div>
+<div class="row" style="align-items:stretch;">
+<div class="card in" style="--i:2;"><h3>قصير</h3><p class="label">40 لـ 200 حرف</p></div>
+<div class="card in" style="--i:3;"><h3>متوسط</h3><p class="label">200 لـ 600 حرف</p></div>
+<div class="card in" style="--i:4;"><h3>طويل</h3><p class="label">600 لـ 1500 حرف</p></div>
+</div>
+<p class="note">Zero-shot يعني من وصف النوع بس من غير أمثلة، لأن البيانات الأصلية مفيهاش ولا إيميل شغل ولا إشعار بنكي ولا فاتورة.</p>
+<div class="foot"><span>src/augment/taxonomy.py · notebooks/08_select_seeds.py</span><span class="pg"></span></div>
+<aside hidden>الأنواع دي اخترناها عشان تغطي الفيشنج الحديث، مش بس احتيال 419. الأمثلة اتاخدت من الـ dataset بس. البحث بالكلمات المفتاحية طلّع نتايج غلط، فراجعت الأمثلة واخترت الأنواع الصغيرة يدوي. وخمس أنواع ملهاش أي مثال في البيانات، فاتولّدت من الوصف بس.</aside>
+</section>
+</div><div class="frame" id="f-models"><section id="models">
+<p class="eyebrow">اختيار الموديلات (Pilot)</p>
+<h2>جرّبنا 4 موديلات قبل التوليد الكامل، واخترنا اتنين من عيلتين مختلفتين</h2>
+<table style="font-size:30px;">
+<tr><th style="width:26%;">الموديل</th><th style="width:30%;">التزام الطول (قصير / متوسط / طويل)</th><th style="width:28%;">العربي</th><th style="width:16%;">القرار</th></tr>
+<tr><td>gpt-oss-120b (OpenAI)</td><td>100% / 100% / 60%</td><td>فصحى طبيعية وسليمة</td><td>مولّد ✓</td></tr>
+<tr><td>Qwen 3.8 27B (Alibaba)</td><td>100% / 100% / 80%</td><td>جيد، أخطاء نحوية قليلة</td><td>مولّد ✓</td></tr>
+<tr><td>ALLaM 2 7B</td><td>30% / 38% / 0%</td><td>جمل مكسورة، وJSON بيفشل</td><td>مرفوض</td></tr>
+<tr><td>Gemini 3.8 Flash</td><td>غير متاح</td><td>كان بيرجع 503 طول اليوم</td><td>مرفوض</td></tr>
+</table>
+<p class="lead">كل مولّد بيكتب الفئتين وكل الأطوال بنفس النسبة، عشان أسلوب الموديل نفسه ميبقاش علامة على الفئة.</p>
+<div class="foot"><span>notebooks/09_generate_synthetic.py --mode pilot</span><span class="pg"></span></div>
+<aside hidden>قبل ما نولّد آلاف الرسايل، عملنا تجربة صغيرة على كل موديل. ALLaM، رغم إنه متخصص في العربي، مكانش بيلتزم بالطول خالص. Gemini كان عليه ضغط عالي ومردّش. فاخترنا gpt-oss و Qwen. وكونهم من شركتين مختلفتين مهم، عشان لو الموديل المصنّف اتعلّم أسلوب مولّد معين، نقدر نكشف ده في تجربة G.</aside>
+</section>
+</div><div class="frame" id="f-examples"><section id="examples" class="tint">
+<p class="eyebrow">أمثلة من البيانات النهائية</p>
+<h2>بالظبط النوعين اللي البيانات الأصلية مكانش فيها</h2>
+<div class="row" style="flex:1; align-items:stretch;">
+<div class="card in" style="--i:0;">
+<p class="tag">فيشنج قصير · 100 حرف · gpt-oss</p>
+<p class="quote">عزيزي، طردك من [اسم الشركة] يحتاج دفع رسوم جمارك قدرها [مبلغ] عبر الرابط التالي لتسليم الطرد: [رابط]</p>
+<p class="label">قاعدة الطول بتقول عليها سليمة، لأنها أقصر من 200 حرف.</p>
+</div>
+<div class="card in" style="--i:1;">
+<p class="tag-blue">سليم طويل · 1187 حرف · Qwen</p>
+<p class="quote">أهلًا بكم جميعًا، أرجو أن تكونوا في أتم العافية. أكتب إليكم لمتابعة ما تم الاتفاق عليه خلال اجتماع الفريق الأسبوع الماضي حول استراتيجية التسويق للحملة الجديدة… أرجو منكم تقديم ملاحظاتكم خلال يومي عمل…</p>
+<p class="label">قاعدة الطول بتقول عليها فيشنج، لأنها أطول من 200 حرف.</p>
+</div>
+</div>
+<p class="note">العناصر النائبة زي [رابط] و[مبلغ] بتظهر في الفئتين بنسبة متقاربة، وبتتشال من النص قبل التدريب عشان متبقاش علامة.</p>
+<div class="foot"><span>data/synthetic/clean.csv · الواقعية 8 و10 من 10</span><span class="pg"></span></div>
+<aside hidden>دول مثالين حقيقيين من البيانات النهائية. الأول رسالة شحنة وهمية قصيرة جداً، والتاني إيميل شغل طويل وعادي. الاتنين بيكسروا قاعدة الطول. ولاحظوا إن مفيش أي لينك أو رقم أو اسم شركة حقيقي، كله عناصر نائبة.</aside>
+</section>
+</div><div class="frame" id="f-quality"><section id="quality">
+<p class="eyebrow">الجودة</p>
+<h2>من 2571 رسالة مولّدة لـ 1672 متوازنة في الطول</h2>
+<div class="row" style="flex:1; align-items:center;">
+<img src="../results/figures/fig7_filter_funnel.png" alt="مراحل الفلترة: 2571 اتولّدت، 2501 الطول صح، 2482 مش مكررة، 2355 الـ judge موافق، 2327 عربي سليم، 2096 بعد الواقعية، 1672 بعد الموازنة" style="width:980px; height:540px; object-fit:contain;">
+<div class="col" style="gap:20px;">
+<div class="card in" style="--i:0; padding:24px;"><p class="num" style="font-size:60px;">95%</p><p class="label">الـ Judge (Gemini) وافق على تسمية المولّد</p></div>
+<div class="card in" style="--i:1; padding:24px;"><p class="num" style="font-size:60px;">95%</p><p class="label">اتفاق اتنين judges مستقلين على التصنيف</p></div>
+<div class="card in" style="--i:2; padding:24px;"><p class="num" style="font-size:60px;">0</p><p class="label">لينكات أو إيميلات أو أرقام تليفون حقيقية في النسخة النهائية</p></div>
+</div>
+</div>
+<div class="foot"><span>results/filter_report.json · Qwen 1048 و gpt-oss 624 · نفس العدد من الفئتين في كل شريحة طول لكل مولّد</span><span class="pg"></span></div>
+<aside hidden>التوليد اتعمل على يومين بسبب الحصص المجانية، ووصل لـ 2571 رسالة. كل رسالة عدّت على ست فلاتر: الطول، والكتابة بالعربي بس، ومفيش لينك أو إيميل صريح، ومش منسوخة، والـ judge، والموازنة. فحص الأمان لقى رسالة واحدة فيها إيميل شكله حقيقي، فاتشالت واتضاف فلتر ليها. راجعت بنفسي عينة من الرسايل اللي الـ judge رفضها: أغلبها كان حذف صح، زي إشعار شحن عادي اتكتب على إنه فيشنج، وفيه أخطاء قليلة من الـ judge خسّرتنا أمثلة صعبة.</aside>
+</section>
+</div><div class="frame" id="f-lengthfix"><section id="lengthfix">
+<p class="eyebrow">النتيجة 1 · التجربة D · يعني تقريباً صدفة</p>
+<h2>في البيانات الصناعية، الطول لوحده بيجيب 51.7% بس</h2>
+<img class="fig" src="../results/figures/fig3_length_rule.png" alt="دقة أحسن قاعدة طول: 98% على الأصلي، 51.7% على الصناعي، 70.8% على الاتنين مع بعض، مع خط التخمين لكل واحدة">
+<div class="foot"><span>الخط الرمادي: دقة لو قلنا الفئة الأكبر دايماً · متوسط الطول في الصناعي 406 حرف للفيشنج و405 للسليم</span><span class="pg"></span></div>
+<aside hidden>في البيانات الأصلية، قاعدة الطول أحسن من التخمين بـ 17 نقطة ونص. في البيانات الصناعية، أحسن من التخمين بأقل من نقطتين. ولما بنجمعهم، الفرق بيقل لـ 7.9 نقطة، يعني أقل من النص. في التشغيل الأول بـ 390 رسالة كان 13.7، فالكمية فرقت فعلاً.</aside>
+</section>
+</div><div class="frame" id="f-results"><section id="results">
+<p class="eyebrow">النتيجة 2 · التجارب A-C على الرسايل الحقيقية</p>
+<h2>السليم الطويل اتصلح بالكامل، بتمن صغير</h2>
+<div class="row" style="flex:1; align-items:center;">
+<img src="../results/figures/fig4_hard_cases.png" alt="الحالات الصعبة: السليم الطويل من 75% لـ 100%، والفيشنج القصير من 64% لـ 53%" style="width:900px; height:470px; object-fit:contain;">
+<div class="col">
+<table style="font-size:26px;">
+<tr><th style="width:40%;">التدريب</th><th style="width:20%;">Macro-F1</th><th style="width:20%;">سليم طويل</th><th style="width:20%;">فيشنج قصير</th></tr>
+<tr><td>الأصلي بس</td><td>0.982</td><td>8.2 من 11</td><td>9 من 14</td></tr>
+<tr><td>+ الصناعي كله</td><td>0.959</td><td>11 من 11</td><td>7.4 من 14</td></tr>
+<tr><td>+ gpt-oss بس</td><td>0.974</td><td>11 من 11</td><td>8 من 14</td></tr>
+</table>
+<p class="label" style="font-size:26px; line-height:1.5; color:#3D4556;">الصناعي في التدريب بقى أكتر من الأصلي، وأسلوبه مختلف، فالـ F1 نزل 0.023. الكمية الأقل (gpt-oss بس) صلّحت نفس الحالات بتمن أقل.</p>
+</div>
+</div>
+<div class="foot"><span>5 تكرارات × 5 folds · الاختبار على رسايل حقيقية بس · من غير تسريب</span><span class="pg"></span></div>
+<aside hidden>هنا بنختبر على الرسايل الحقيقية بس. أي موديل اتدرّب كمان على البيانات الصناعية صنّف الـ 11 رسالة سليمة طويلة كلهم صح، في كل التكرارات. بس فيه تمن: الصناعي بقى حوالي 1270 رسالة في التدريب، أكتر من الأصلي نفسه، وهو فصحى حديثة والأصلي SMS ورسايل 419 مترجمة. فالـ F1 نزل 0.023، والفيشنج القصير الحقيقي نزل رسالة ونص. لما استخدمنا gpt-oss لوحده، حوالي 470 رسالة، التمن كان أقل بكتير. يعني وزن الصناعي محتاج يتظبط.</aside>
+</section>
+</div><div class="frame" id="f-generalise"><section id="generalise">
+<p class="eyebrow">النتيجة 3 · التجربة G · رسايل احتيال حديثة</p>
+<h2>الإضافة صلّحت الفشل على الرسايل الحديثة</h2>
+<img class="fig" src="../results/figures/fig6_generalisation.png" alt="نسبة التصنيف الصح على رسايل حديثة لكل نوع وطول. الموديل الأصلي بيمسك 5 لـ 15% من الفيشنج القصير و0% من السليم الطويل. بعد الإضافة: الفيشنج القصير 93% و62%، والسليم الطويل 67% و34%">
+<div class="foot"><span>الموديل المحسّن بيتدرّب على رسايل المولّد التاني بس · Macro-F1 على gpt-oss من 0.55 لـ 0.92، وعلى Qwen من 0.51 لـ 0.80</span><span class="pg"></span></div>
+<aside hidden>دي أهم نتيجة. جربنا الموديل الأصلي على رسايل احتيال حديثة. على 208 رسالة فيشنج قصيرة من Qwen، مسك 11 بس. وكل رسالة سليمة طويلة قال عليها فيشنج. يعني بيتصرف بالظبط زي قاعدة الطول. ولما ضفنا رسايل Qwen واختبرنا على رسايل gpt-oss، وده موديل من شركة تانية، كشف الفيشنج القصير طلع من 15% لـ 93%، والسليم الطويل من صفر لـ 67%. والعكس كمان اشتغل، بس أضعف شوية. في التشغيل الأول السليم الطويل فضل صفر، فالكمية كانت هي المشكلة.</aside>
+</section>
+</div><div class="frame" id="f-words"><section id="words">
+<p class="eyebrow">النتيجة 4 · التجربة F · الموديل بيعتمد على إيه؟</p>
+<h2>أقوى كلمات الفيشنج بقت علامات احتيال حقيقية</h2>
+<div class="row" style="flex:1; align-items:stretch;">
+<div class="card in" style="--i:0;">
+<p class="tag-blue">قبل: الأصلي بس</p>
+<p class="lead">في · من · هذه · الإلكتروني · البريد · الأموال · دولار · السيد · مليون · المعاملة · <b>com</b> · أمريكي · <b>20</b> · <b>http</b></p>
+</div>
+<div class="card in" style="--i:1;">
+<p class="tag">بعد: الأصلي + الصناعي</p>
+<p class="lead">يرجى · <b>حسابك</b> · <b>لتأكيد</b> · الأموال · <b>أرسل</b> · <b>بياناتك</b> · <b>تحويل</b> · بسبب · الجائزة · <b>رسوم</b> · <b>لتجنب</b> · طردك</p>
+</div>
+</div>
+<p class="note">بس لما بنقص كل الرسايل لنفس الطول، الموديل المحسّن بقى أقل على البيانات الأصلية: 0.855 قصاد 0.902 عند 70 حرف.</p>
+<div class="foot"><span>Word TF-IDF + Logistic Regression · أقوى 20 كلمة</span><span class="pg"></span></div>
+<aside hidden>بصينا على الكلمات اللي الموديل بيعتمد عليها. قبل: كلمات عامة وبقايا لينكات زي com و http. بعد: كلمات بتوصف الاحتيال نفسه: حسابك، لتأكيد، بياناتك، تحويل، رسوم، لتجنب. وكلمات السليم بقى فيها كلام إشعارات حقيقية زي بنجاح وطلبك. بس فيه ملاحظة: لما بنقص الرسايل لنفس الطول، الموديل المحسّن أقل على البيانات الأصلية، لأن الصناعي بيعلّمه شكل الرسايل الحديثة مش بداية رسايل الـ SMS المترجمة.</aside>
+</section>
+</div><div class="frame" id="f-limits"><section id="limits" class="tint">
+<p class="eyebrow">القيود والأخلاقيات</p>
+<h2>اللي النتايج دي متقولوش</h2>
+<div class="row" style="flex:1; align-items:stretch;">
+<div class="card in" style="--i:0;">
+<h3>القيود</h3>
+<ul style="font-size:28px;">
+<li>الحالات الصعبة الحقيقية 25 رسالة بس، فالفروق الصغيرة فيها ممكن تكون صدفة.</li>
+<li>5 أنواع من 11 zero-shot، فأسلوبها جاي من الموديل بالكامل.</li>
+<li>الصناعي فصحى حديثة، والأصلي ترجمة من الإنجليزي، فكتر الصناعي بيقلّل الأداء على الأصلي شوية.</li>
+<li>الـ Judge موديل لغوي، ومفيش تقييم بشري لعينة لسه.</li>
+<li>اختبار التعميم على رسايل مولّدة، مش رسايل حقيقية من الناس.</li>
+</ul>
+</div>
+<div class="card in" style="--i:1;">
+<h3>الأخلاقيات</h3>
+<ul style="font-size:28px;">
+<li>البيانات الصناعية للتدريب والتقييم بس، ومش هتتنشر.</li>
+<li>مفيش لينكات ولا أرقام ولا أسماء جهات حقيقية، بس عناصر نائبة زي [رابط]. فحص آلي على كل الرسايل، وأي رسالة فيها لينك أو إيميل صريح بتتشال.</li>
+<li>مفيش أي تجاوز لقيود أمان الموديلات.</li>
+<li>الرسايل الجنسية اتشالت من الأمثلة.</li>
+</ul>
+</div>
+</div>
+<div class="foot"><span>REPORT.md · القسمين 4 و5</span><span class="pg"></span></div>
+<aside hidden>مهم نكون صريحين في حدود الشغل. أهم قيد إن الحالات الصعبة الحقيقية قليلة جداً، فاعتمدنا كمان على اختبار التعميم على رسايل مولّدة. والقيد التاني إن التحسين على الرسايل الحديثة جه بتمن صغير على البيانات الأصلية. وفي الأخلاقيات: الرسايل المولّدة مفيهاش أي معلومة حقيقية ممكن تتستخدم في احتيال فعلي.</aside>
+</section>
+</div><div class="frame" id="f-conclusion"><section id="conclusion" class="dark">
+<p class="eyebrow">الخلاصة</p>
+<h2>دقة 99% كانت بتقيس الطول، مش الاحتيال</h2>
+<div class="row" style="align-items:stretch;">
+<div class="card in" style="--i:0;"><p class="num">98%</p><p class="label">من قاعدة طول واحدة على البيانات الأصلية، والموديل نفسه بيفشل على الرسايل الحديثة بنفس الطريقة</p></div>
+<div class="card in" style="--i:1;"><p class="num">11 من 11</p><p class="label">رسالة سليمة طويلة حقيقية اتصنّفت صح بعد الإضافة، بدل 8.2</p></div>
+<div class="card in" style="--i:2;"><p class="num">93%</p><p class="label">كشف الفيشنج القصير الحديث من موديل تاني خالص، بعد ما كان 15%</p></div>
+</div>
+<div class="col" style="gap:12px;">
+<h3>الخطوات الجاية</h3>
+<p>نجرّب وزن أقل للبيانات الصناعية عشان نحافظ على الأداء الأصلي · تقييم بشري لعينة 100 رسالة · نربطها بشغل الـ XAI</p>
+</div>
+<div class="foot"><span>REPORT.md · results/eval_results.json</span><span class="pg"></span></div>
+<aside hidden>تلات رسايل نطلع بيها. الأولى إن الرقم المنشور مش دليل على فهم المحتوى. التانية إن التوليد المتحكم فيه بيكسر التحيز وبيخلّي الموديل ينجح على رسايل حديثة كان بيفشل فيها تماماً. التالتة إن فيه مقايضة: كل ما الصناعي يزيد، الأداء على البيانات الأصلية بيقل شوية، فالخطوة الجاية إننا نظبط وزنه.</aside>
+</section>
+</div><div class="frame" id="f-refs"><section id="refs">
+<p class="eyebrow">المراجع والأدوات</p>
+<h2>المراجع</h2>
+<ul>
+<li>Kanaan وآخرون: الـ dataset العربية للفيشنج، والورقة اللي بتقول إن SVM جاب 99%. [المرجع الكامل]</li>
+<li>Hansakul و Wisitpongphan: Enhancing Business-Specific Phishing Chat Detection via Few-Shot Learning LLM Augmentation (طريقة التوليد بأمثلة).</li>
+<li>الموديلات: gpt-oss-120b و Qwen 3.8 (Groq) للتوليد، و Gemini 3.5 Flash-Lite للتقييم.</li>
+<li>الأدوات: Python 3.13، و scikit-learn (TF-IDF + Logistic Regression)، و rapidfuzz، و matplotlib.</li>
+</ul>
+<p class="note">الكود والنتايج كاملة: notebooks/08 لحد 12، و src/augment، و REPORT.md.</p>
+<div class="foot"><span>شكراً</span><span class="pg"></span></div>
+<aside hidden>المراجع الأساسية اتنين: ورقة Kanaan اللي بنراجع نتيجتها، وورقة الـ Few-Shot اللي أخدنا منها فكرة التوليد بالأمثلة، مع تعديلات عشان نتجنب التسريب اللي حصل فيها.</aside>
+</section>
+</div></body></html>

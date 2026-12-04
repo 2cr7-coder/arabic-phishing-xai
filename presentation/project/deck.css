@@ -1,0 +1,74 @@
+:root {
+  --ink: #14213D;
+  --body: #3D4556;
+  --muted: #5F6676;
+  --paper: #FCFCFB;
+  --paper2: #F1EFE8;
+  --accent: #B9471B;
+  --accent-bright: #EB6834;
+  --blue: #2A78D6;
+  --night: #14213D;
+  --night-text: #F2F1EC;
+  --night-body: #C9D1E0;
+  --night-accent: #F29A70;
+}
+section {
+  counter-increment: page;
+  padding: 128px 128px 160px;
+  background: var(--paper);
+  color: var(--ink);
+  direction: rtl;
+  text-align: right;
+  font-family: 'Noto Sans Arabic', Tahoma, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  box-sizing: border-box;
+}
+section.dark { background: var(--night); color: var(--night-text); }
+section.tint { background: var(--paper2); }
+h1, h2, h3 { font-family: 'Cairo', Tahoma, sans-serif; color: var(--ink); }
+h1 { font-size: 96px; font-weight: 800; line-height: 1.2; }
+h2 { font-size: 64px; font-weight: 700; line-height: 1.25; }
+h3 { font-size: 40px; font-weight: 700; line-height: 1.3; }
+.dark h1, .dark h2, .dark h3 { color: var(--night-text); }
+p { font-size: 32px; line-height: 1.6; color: var(--body); }
+.dark p { color: var(--night-body); }
+.eyebrow { font-family: 'Cairo', Tahoma, sans-serif; font-size: 28px; font-weight: 700; color: var(--accent); }
+.dark .eyebrow { color: var(--night-accent); }
+.lead { font-size: 40px; line-height: 1.55; color: var(--body); }
+.dark .lead { color: var(--night-body); }
+.row { display: flex; flex-direction: row; gap: 40px; }
+.col { display: flex; flex-direction: column; gap: 24px; flex: 1; }
+.card { flex: 1; background: var(--paper2); border-radius: 16px; padding: 40px; display: flex; flex-direction: column; gap: 12px; }
+.tint .card { background: var(--paper); }
+.dark .card { background: #1F2E52; }
+.card .num { font-family: 'Cairo', Tahoma, sans-serif; font-size: 96px; font-weight: 800; line-height: 1.1; color: var(--accent); }
+.dark .card .num { color: var(--night-accent); }
+.card .num-blue { font-family: 'Cairo', Tahoma, sans-serif; font-size: 96px; font-weight: 800; line-height: 1.1; color: var(--blue); }
+.card .label { font-size: 28px; line-height: 1.5; color: var(--body); }
+.dark .card .label { color: var(--night-body); }
+.hero { font-family: 'Cairo', Tahoma, sans-serif; font-size: 240px; font-weight: 800; line-height: 1; color: var(--accent); }
+.dark .hero { color: var(--night-accent); }
+.fig { width: 1664px; height: 540px; object-fit: contain; }
+.fig-half { width: 900px; height: 560px; object-fit: contain; }
+.quote { font-size: 30px; line-height: 1.7; color: var(--ink); background: var(--paper2); border-radius: 16px; padding: 32px 40px; }
+.tag { font-family: 'Cairo', Tahoma, sans-serif; font-size: 26px; font-weight: 700; color: var(--accent); }
+.tag-blue { font-family: 'Cairo', Tahoma, sans-serif; font-size: 26px; font-weight: 700; color: #1F5FAD; }
+.note { font-size: 26px; line-height: 1.5; color: var(--muted); }
+.dark .note { color: var(--night-body); }
+.foot { position: absolute; bottom: 64px; left: 128px; width: 1664px; font-size: 24px; color: var(--muted); display: flex; justify-content: space-between; }
+.dark .foot { color: var(--night-body); }
+.foot .pg::after { content: counter(page); }
+.box { background: var(--paper); border: 2px solid #D9D6CC; border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center; }
+.box .bt { font-family: 'Cairo', Tahoma, sans-serif; font-size: 30px; font-weight: 700; color: var(--ink); text-align: center; }
+.box .bs { font-size: 24px; color: var(--muted); text-align: center; line-height: 1.4; }
+.box-accent { background: #FBE9E0; border: 2px solid var(--accent-bright); border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center; }
+.box-accent .bt { font-family: 'Cairo', Tahoma, sans-serif; font-size: 30px; font-weight: 700; color: var(--ink); text-align: center; }
+.box-accent .bs { font-size: 24px; color: var(--body); text-align: center; line-height: 1.4; }
+table { font-size: 28px; color: var(--body); width: 100%; }
+.dark table { color: var(--night-body); }
+ul { font-size: 32px; line-height: 1.6; color: var(--body); }
+.dark ul { color: var(--night-body); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.in { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }

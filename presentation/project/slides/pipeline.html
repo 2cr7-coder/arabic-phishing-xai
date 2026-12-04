@@ -1,0 +1,24 @@
+<section id="pipeline">
+<p class="eyebrow">الطريقة</p>
+<h2>من 1217 رسالة حقيقية لبيانات صناعية متوازنة في الطول</h2>
+<div class="col" style="flex:1; justify-content:center; gap:56px;">
+<div class="row" style="align-items:center; gap:24px;">
+<div class="box in" style="--i:0; width:330px;"><p class="bt">1 · البيانات الأصلية</p><p class="bs">1217 رسالة بعد التنضيف وحذف المكرر</p></div>
+<x-shape kind="arrow-left" style="background:#B9471B; width:56px; height:28px;"></x-shape>
+<div class="box in" style="--i:1; width:330px;"><p class="bt">2 · الأمثلة (Seeds)</p><p class="bs">942 مثال لـ 11 نوع، اخترت الصغيرة يدوي</p></div>
+<x-shape kind="arrow-left" style="background:#B9471B; width:56px; height:28px;"></x-shape>
+<div class="box in" style="--i:2; width:330px;"><p class="bt">3 · Prompt</p><p class="bs">النوع + نطاق الطول + 3 أمثلة، Temperature 0.8</p></div>
+<x-shape kind="arrow-left" style="background:#B9471B; width:56px; height:28px;"></x-shape>
+<div class="box-accent in" style="--i:3; width:330px;"><p class="bt">4 · مولّدين</p><p class="bs">gpt-oss-120b (OpenAI) و Qwen 3.8 (Alibaba)</p></div>
+</div>
+<div class="row" style="align-items:center; gap:24px;">
+<div class="box-accent in" style="--i:4; width:440px;"><p class="bt">5 · الفلترة</p><p class="bs">الطول · التشابه مع الحقيقي · Judge أعمى (Gemini من Google، عيلة تالتة)</p></div>
+<x-shape kind="arrow-left" style="background:#B9471B; width:56px; height:28px;"></x-shape>
+<div class="box in" style="--i:5; width:440px;"><p class="bt">6 · موازنة الطول</p><p class="bs">نفس عدد الفيشنج والسليم في كل شريحة طول، لكل مولّد</p></div>
+<x-shape kind="arrow-left" style="background:#B9471B; width:56px; height:28px;"></x-shape>
+<div class="box in" style="--i:6; width:440px;"><p class="bt">7 · التقييم</p><p class="bs">تدريب على أصلي + صناعي، واختبار على الأصلي بس</p></div>
+</div>
+</div>
+<div class="foot"><span>الكود: notebooks/08 لحد 12 و src/augment</span><span class="pg"></span></div>
+<aside>دي الخطوات من الأول للآخر. أهم نقطتين: أولاً، المولّد مش هو اللي بيحكم على رسايله، في موديل تالت من Google بيقيّم من غير ما يعرف التسمية. ثانياً، في التقييم بنختبر على رسايل حقيقية بس، وبنشيل من التدريب أي رسالة اتولّدت من مثال موجود في الاختبار، عشان ميحصلش تسريب زي اللي حصل في ورقة الـ Few-Shot.</aside>
+</section>

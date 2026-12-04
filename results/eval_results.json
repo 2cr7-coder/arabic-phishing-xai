@@ -1,0 +1,274 @@
+{
+  "sizes": {
+    "real": 1217,
+    "synthetic": 1672,
+    "long_legit": 11,
+    "short_phish": 14
+  },
+  "cv": {
+    "A_real_only": {
+      "macro_f1_mean": 0.9821,
+      "macro_f1_std": 0.0011,
+      "long_legit_correct_mean": 8.2,
+      "long_legit_total": 11,
+      "short_phish_correct_mean": 9.0,
+      "short_phish_total": 14,
+      "synthetic_in_training_mean": 0
+    },
+    "B_real_plus_synthetic": {
+      "macro_f1_mean": 0.9588,
+      "macro_f1_std": 0.0024,
+      "long_legit_correct_mean": 11.0,
+      "long_legit_total": 11,
+      "short_phish_correct_mean": 7.4,
+      "short_phish_total": 14,
+      "synthetic_in_training_mean": 1267
+    },
+    "B_real_plus_gptoss": {
+      "macro_f1_mean": 0.9739,
+      "macro_f1_std": 0.0014,
+      "long_legit_correct_mean": 11.0,
+      "long_legit_total": 11,
+      "short_phish_correct_mean": 8.0,
+      "short_phish_total": 14,
+      "synthetic_in_training_mean": 469
+    },
+    "B_real_plus_qwen": {
+      "macro_f1_mean": 0.9676,
+      "macro_f1_std": 0.0017,
+      "long_legit_correct_mean": 11.0,
+      "long_legit_total": 11,
+      "short_phish_correct_mean": 7.8,
+      "short_phish_total": 14,
+      "synthetic_in_training_mean": 797
+    }
+  },
+  "length_rule": {
+    "real": {
+      "accuracy": 0.9803,
+      "threshold": 205,
+      "direction": ">",
+      "majority_baseline": 0.8053
+    },
+    "synthetic": {
+      "accuracy": 0.5173,
+      "threshold": 66,
+      "direction": "<=",
+      "majority_baseline": 0.5
+    },
+    "real_plus_synthetic": {
+      "accuracy": 0.7082,
+      "threshold": 227,
+      "direction": ">",
+      "majority_baseline": 0.6286
+    }
+  },
+  "truncation": {
+    "30": {
+      "A_real_only": 0.8397,
+      "B_real_plus_synthetic": 0.8317
+    },
+    "70": {
+      "A_real_only": 0.9025,
+      "B_real_plus_synthetic": 0.8553
+    },
+    "150": {
+      "A_real_only": 0.9546,
+      "B_real_plus_synthetic": 0.9321
+    },
+    "all": {
+      "A_real_only": 0.9822,
+      "B_real_plus_synthetic": 0.9596
+    }
+  },
+  "top_words": {
+    "real_only": {
+      "legit": [
+        "ما",
+        "هل",
+        "نعم",
+        "يا",
+        "لا",
+        "أنت",
+        "فقط",
+        "آسف",
+        "أعتقد",
+        "أتمنى",
+        "ليس",
+        "رائع",
+        "تحصل",
+        "حسن",
+        "اليوم",
+        "جيد",
+        "الليلة",
+        "متى",
+        "بالفعل",
+        "حال"
+      ],
+      "phish": [
+        "في",
+        "من",
+        "هذه",
+        "الإلكتروني",
+        "على",
+        "البريد",
+        "مع",
+        "الأموال",
+        "دولار",
+        "هذا",
+        "يرجى",
+        "السيد",
+        "عن",
+        "مليون",
+        "المعاملة",
+        "com",
+        "أمريكي",
+        "20",
+        "http",
+        "بك"
+      ]
+    },
+    "real_plus_synthetic": {
+      "legit": [
+        "أو",
+        "هل",
+        "يوم",
+        "يا",
+        "يمكنك",
+        "ما",
+        "بنجاح",
+        "الساعة",
+        "طلبك",
+        "الاطلاع",
+        "نعم",
+        "أي",
+        "القادم",
+        "أتمنى",
+        "الأسبوع",
+        "يمكنكم",
+        "حال",
+        "المنتج",
+        "تعديل",
+        "آسف"
+      ],
+      "phish": [
+        "يرجى",
+        "حسابك",
+        "لتأكيد",
+        "الأموال",
+        "أرسل",
+        "بياناتك",
+        "تحويل",
+        "عبر",
+        "إلى",
+        "بسبب",
+        "الجائزة",
+        "هذه",
+        "دولار",
+        "رسوم",
+        "لتجنب",
+        "طردك",
+        "الحساب",
+        "لتفعيل",
+        "بقيمة",
+        "فور"
+      ]
+    }
+  },
+  "generalisation": {
+    "test_gptoss": {
+      "train_real_only": {
+        "n": 866,
+        "n_phish": 522,
+        "n_legit": 344,
+        "macro_f1": 0.5506,
+        "phish_recall": 0.6533,
+        "legit_recall": 0.4477,
+        "phish_short_recall": 0.1538,
+        "phish_short_n": 208,
+        "legit_short_recall": 0.9618,
+        "legit_short_n": 131,
+        "phish_medium_recall": 0.9702,
+        "phish_medium_n": 168,
+        "legit_medium_recall": 0.2545,
+        "legit_medium_n": 110,
+        "phish_long_recall": 1.0,
+        "phish_long_n": 146,
+        "legit_long_recall": 0.0,
+        "legit_long_n": 103,
+        "zero_shot_n": 350,
+        "zero_shot_macro_f1": 0.4025
+      },
+      "train_real_plus_other_generator": {
+        "n": 866,
+        "n_phish": 522,
+        "n_legit": 344,
+        "macro_f1": 0.9203,
+        "phish_recall": 0.9674,
+        "legit_recall": 0.8605,
+        "phish_short_recall": 0.9279,
+        "phish_short_n": 208,
+        "legit_short_recall": 0.9618,
+        "legit_short_n": 131,
+        "phish_medium_recall": 0.9881,
+        "phish_medium_n": 168,
+        "legit_medium_recall": 0.9182,
+        "legit_medium_n": 110,
+        "phish_long_recall": 1.0,
+        "phish_long_n": 146,
+        "legit_long_recall": 0.6699,
+        "legit_long_n": 103,
+        "zero_shot_n": 350,
+        "zero_shot_macro_f1": 0.8161,
+        "synthetic_in_training": 1048
+      }
+    },
+    "test_qwen": {
+      "train_real_only": {
+        "n": 1230,
+        "n_phish": 606,
+        "n_legit": 624,
+        "macro_f1": 0.5106,
+        "phish_recall": 0.6568,
+        "legit_recall": 0.3846,
+        "phish_short_recall": 0.0529,
+        "phish_short_n": 208,
+        "legit_short_recall": 0.9383,
+        "legit_short_n": 227,
+        "phish_medium_recall": 0.9427,
+        "phish_medium_n": 192,
+        "legit_medium_recall": 0.1274,
+        "legit_medium_n": 212,
+        "phish_long_recall": 1.0,
+        "phish_long_n": 206,
+        "legit_long_recall": 0.0,
+        "legit_long_n": 185,
+        "zero_shot_n": 603,
+        "zero_shot_macro_f1": 0.3775
+      },
+      "train_real_plus_other_generator": {
+        "n": 1230,
+        "n_phish": 606,
+        "n_legit": 624,
+        "macro_f1": 0.7947,
+        "phish_recall": 0.8548,
+        "legit_recall": 0.7372,
+        "phish_short_recall": 0.6202,
+        "phish_short_n": 208,
+        "legit_short_recall": 0.978,
+        "legit_short_n": 227,
+        "phish_medium_recall": 0.9531,
+        "phish_medium_n": 192,
+        "legit_medium_recall": 0.8302,
+        "legit_medium_n": 212,
+        "phish_long_recall": 1.0,
+        "phish_long_n": 206,
+        "legit_long_recall": 0.3351,
+        "legit_long_n": 185,
+        "zero_shot_n": 603,
+        "zero_shot_macro_f1": 0.6329,
+        "synthetic_in_training": 624
+      }
+    }
+  }
+}

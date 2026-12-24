@@ -3,6 +3,7 @@ __pycache__/
 data/raw/
 *.csv
 !configs/split_manifest.csv
+!reports/graph_gat_results.csv
 reports/# --- added with Turki's synthetic-data work ---
 # --- Python / tooling caches (rebuilt automatically) ---
 *.py[cod]

@@ -1,0 +1,5 @@
+# Optional graph-model dependencies; install in the project's active Python environment.
+# Select a PyTorch build compatible with your Python version and CPU/CUDA setup first:
+# https://pytorch.org/get-started/locally/
+torch>=2.1
+torch-geometric>=2.5

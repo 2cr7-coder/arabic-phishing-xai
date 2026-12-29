@@ -21,4 +21,4 @@ PHISH_TOKEN = "Phish"
 SEEDS = [0, 1, 2, 3, 4]
 N_FOLDS = 5                 # fold 0 = test (~20%)
 NEAR_DUP_THRESHOLD = 90     # fuzz.ratio
-LENGTH_THRESHOLD = 200      # للتقرير فقط، تأكد إنه نفس ناتج audit
+LENGTH_THRESHOLD = 205      # للتقرير فقط: نفس رقم results/eval_results.json (0.9803)

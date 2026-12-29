@@ -1,33 +1,36 @@
+# --- Python ---
 __pycache__/
-.venv/
-data/raw/
-*.csv
-!configs/split_manifest.csv
-!reports/graph_gat_results.csv
-reports/# --- added with Turki's synthetic-data work ---
-# --- Python / tooling caches (rebuilt automatically) ---
 *.py[cod]
+.venv/
 .pytest_cache/
-# --- Data: the Kanaan dataset is not ours to redistribute; synthetic data stays local ---
+.ipynb_checkpoints/
+
+# --- Local data: the benchmark CSV is not ours to redistribute; seeds and synthetic data stay local ---
+data/raw/
 data/seeds/
 data/synthetic/
 *.jsonl
-# --- Run logs (console copies of runs; the numbers live in results/*.json) ---
-*.log
-# --- Duplicate of results/figures (preview.html now reads results/figures directly) ---
-presentation/figs/
-# --- Secrets: API keys live in a file outside the project; never commit one by mistake ---
+*.csv
+!configs/split_manifest.csv
+!results/tables/*.csv
+
+# --- Local run output. results/ is the committed copy; reports/ is scratch and never committed ---
+reports/
+
+# --- Secrets: keys live in a file named `env` next to the repo, or at $ENV_FILE ---
 .env
 .env.*
-env
-*.env
+!/.env.example
 *secret*
 *api_key*
 *apikey*
+
 # --- Editor / OS clutter ---
 .vscode/
 .idea/
 Thumbs.db
 desktop.ini
 .DS_Store
-# --- From main (team): the split manifest is tracked despite *.csv; reports/ is force-added by hand ---
+
+# --- Logs ---
+*.log

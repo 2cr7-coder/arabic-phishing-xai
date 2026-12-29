@@ -1,8 +1,9 @@
 # Runs the whole analysis on the data already on disk and opens the figures.
 # It makes NO API calls: generation (09) and the LLM judge are skipped, their cached output is reused.
-#   .\run_pipeline.ps1            -> audit (01-07) + filter + evaluation + figures
-#   .\run_pipeline.ps1 -SkipAudit -> only filter + evaluation + figures (10-12)
-param([switch]$SkipAudit)
+#   .\run_pipeline.ps1              -> audit (01-07) + filter + evaluation + figures
+#   .\run_pipeline.ps1 -SkipAudit   -> only filter + evaluation + figures (10-12)
+#   .\run_pipeline.ps1 -WithTables  -> also rebuild results\tables\*.csv (audit, controls, robustness, faithfulness)
+param([switch]$SkipAudit, [switch]$WithTables)
 
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
@@ -31,6 +32,12 @@ Invoke-Step "10 - Quality filter (cached judge, no API calls)" @("notebooks\10_f
 Invoke-Step "11 - Evaluation: experiments A-G"   @("notebooks\11_evaluate_augmented.py")
 Invoke-Step "12 - Figures"                       @("notebooks\12_figures.py")
 
+if ($WithTables) {
+    Invoke-Step "Tables - dataset audit + controlled experiments" @("-m", "src.eval.controls")
+    Invoke-Step "Tables - robustness"                             @("-m", "src.eval.robustness")
+    Invoke-Step "Tables - XAI faithfulness"                       @("-m", "src.explain.faithfulness")
+}
+
 Write-Host ""
-Write-Host "Done. Numbers: results\eval_results.json, results\filter_report.json | Write-up: REPORT.md" -ForegroundColor Green
+Write-Host "Done. Numbers: results\eval_results.json, results\filter_report.json, results\tables\ | Write-up: docs\synthetic_augmentation\REPORT.md" -ForegroundColor Green
 Invoke-Item "results\figures"

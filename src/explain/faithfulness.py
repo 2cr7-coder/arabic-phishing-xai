@@ -1,4 +1,4 @@
-"""python -m src.explain.faithfulness_rf
+"""python -m src.explain.faithfulness
 
 Non-linear RandomForest vs. LogReg Deletion Faithfulness test (stopwords removed)
 using SHAP (TreeExplainer / LinearExplainer) + LIME + Random baseline.

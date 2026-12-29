@@ -1,10 +1,15 @@
+# Python 3.10+ (tested on 3.11 / 3.12). Install into a venv:
+#   python -m venv .venv
+#   .\.venv\Scripts\pip install -r requirements.txt      (Windows)
+#   .venv/bin/pip install -r requirements.txt            (Linux / macOS)
+# No hard pins on purpose: the numbers in results/ were produced with the versions in this file as of
+# December 2026. Freeze your own set with `pip freeze > requirements.lock.txt` if you need exact pins.
 pandas
 numpy
 scikit-learn
 scipy
 rapidfuzz
 matplotlib
-seaborn
 lime
 shap
 streamlit

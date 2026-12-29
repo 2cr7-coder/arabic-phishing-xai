@@ -1,6 +1,6 @@
 """streamlit run app.py
 
-Phishing Email Detector (27SUTDP220) — Interactive Triage & Audit MVP
+Phishing Email Detector (27SUDTP220) — Interactive Triage & Audit MVP
 """
 import json
 from pathlib import Path
@@ -78,8 +78,8 @@ def load_json_if_exists(path: Path):
 def main():
     st.title("🛡️ Phishing Email Detector")
     st.caption(
-        "Explainable Arabic Phishing Triage Prototype · QMS Code: 27SUTDP220 · CET291 · "
-        "Elsewedy University of Technology (SUT)"
+        "Explainable Arabic Phishing Triage Prototype · QMS Code: 27SUDTP220 · CET291 · "
+        "ElSewedy University of Technology – Polytechnic of Egypt (SUTech)"
     )
 
     with st.sidebar:
@@ -160,11 +160,20 @@ def main():
             k3.metric("تغطية الروابط (سليم)", f"{audit['by_class']['legitimate']['url_pct']}%")
             k4.metric("تغطية الروابط (فيشنج)", f"{audit['by_class']['phishing']['url_pct']}%")
 
-            st.info(
-                f"📌 **اكتشاف فخ الطول (Length Shortcut):** متوسط طول التصيد **{audit['by_class']['phishing']['len_mean']}** حرف "
-                f"مقابل **{audit['by_class']['legitimate']['len_mean']}** حرف للسليم. قاعدة طول بسيطة (>200 حرف) حققت **98.08%**، "
-                "لكن عند مساواة الأطوال انهار اداؤها إلى **0.488 Macro-F1**."
-            )
+            ev = load_json_if_exists(ROOT / "results" / "eval_results.json")
+            if ev:
+                rule = ev["length_rule"]["real"]
+                f1_a = ev["cv"]["A_real_only"]["macro_f1_mean"]
+                shorter = "أطول من" if rule["direction"] == ">" else "أقصر من أو يساوي"
+                st.info(
+                    f"📌 **اكتشاف فخ الطول (Length Shortcut):** متوسط طول التصيد "
+                    f"**{audit['by_class']['phishing']['len_mean']}** حرف مقابل "
+                    f"**{audit['by_class']['legitimate']['len_mean']}** حرف للسليم. قاعدة طول واحدة "
+                    f"({shorter} {rule['threshold']} حرف) بتوصل **{rule['accuracy']*100:.2f}%** على البيانات الأصلية، "
+                    f"مقابل **{rule['majority_baseline']*100:.2f}%** لو قلنا كل حاجة سليمة. "
+                    f"الموديل النصي الكامل بيجيب **{f1_a:.3f} Macro-F1**، وده بيخلّي سؤال "
+                    "\"الموديل بيتعلم الطول ولا المحتوى؟\" هو السؤال الأول."
+                )
 
         ctrl_path = REPORTS / "controls_results.csv"
         if ctrl_path.exists():
@@ -193,7 +202,7 @@ def main():
             """
             1. **Input & Validation:** التحقق من الترميز واستخراج الروابط نصياً فقط دون فتحها.
             2. **Arabic Text Path:** تطبيع متحكم فيه (`normalize_ar`) + إزالة كلمات الوقف + نماذج TF-IDF متعددة البذور (`split_manifest.csv`).
-            3. **Modular Team Extensions:** جاهز لدمج خصائص الروابط/HTML (عبد الرحمن)، التمثيل البياني `PhishingGNN` (مازن)، تطبيع اللهجات (حمدي)، وبيانات LLM المصنفة منفصلاً (تركي).
+            3. **Modular extensions:** تطبيع عربي متقدم (`src/preprocess`)، بيانات LLM صناعية مفلترة (`src/augment`)، وتمثيل بياني اختياري `src/graph` (GAT تجريبي، مش داخل الـ MVP). خصائص الروابط/HTML لسه مش مدموجة في الـ pipeline.
             4. **Explainability & Faithfulness:** تفسيرات LIME/SHAP موثقة باختبار الحذف + تفسير عربي مبسط مع تنبيه عدم اليقين.
             5. **الامتثال القانوني:** متوافق مع قانون حماية البيانات الشخصية المصري **151/2020** وقانون مكافحة جرائم تقنية المعلومات **175/2018** (لا يتم نشر البيانات الخام أو فحص أنظمة حية).
             """

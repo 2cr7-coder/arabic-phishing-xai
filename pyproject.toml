@@ -1,0 +1,5 @@
+# Tool configuration only. The project runs from the repository root and does not need to be installed.
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

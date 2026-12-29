@@ -145,11 +145,9 @@ def main():
 
     # 1) Save dataset audit JSON
     audit = audit_dataset_details(df)
+    # نسخة واحدة بس، في configs/، وهي اللي التطبيق بيقراها.
     audit_path = ROOT / "configs" / "dataset_audit.json"
     audit_path.write_text(json.dumps(audit, ensure_ascii=False, indent=2), encoding="utf-8")
-    (REPORTS / "dataset_audit.json").write_text(
-        json.dumps(audit, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
     print("=== 1) Dataset Details & URL Coverage ===")
     print(json.dumps(audit["by_class"], ensure_ascii=False, indent=2))
     print("Length bands:", json.dumps(audit["length_overlap_counts"], ensure_ascii=False))

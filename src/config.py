@@ -9,7 +9,10 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW_CSV = ROOT / "data" / "raw" / "dataset.csv"
 MANIFEST = ROOT / "configs" / "split_manifest.csv"
 MANIFEST_META = ROOT / "configs" / "split_manifest.meta.json"
-REPORTS = ROOT / "reports"
+# results/ هو النسخة اللي بتتحفظ في git، والجداول بتتكتب في results/tables/ عشان التطبيق
+# يلاقيها بعد أي clone. مجلد reports/ بقى scratch محلي ومش بيتحفظ.
+RESULTS = ROOT / "results"
+REPORTS = RESULTS / "tables"
 
 TEXT_COL = "محتوى الإيميل"
 LABEL_COL = "نوع الإيميل"

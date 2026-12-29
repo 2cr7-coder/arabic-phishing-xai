@@ -161,7 +161,7 @@ supervised by Dr Eman Gawish.
 - LIME explains the model's decision, not the sender's intent. The Arabic rationale is a plain-language
   summary of the model's cues with an explicit uncertainty warning.
 - The length rule number (98.03%) is fitted per fold; the constant in `src/config.py`
-  (`LENGTH_THRESHOLD = 200`) is for reporting only.
+  (`LENGTH_THRESHOLD = 205`) is for reporting only.
 
 ## Optional: graph benchmark
 

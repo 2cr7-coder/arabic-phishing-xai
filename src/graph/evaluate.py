@@ -13,10 +13,12 @@ from sklearn.metrics import (accuracy_score, confusion_matrix, f1_score,
 from torch.nn import functional as F
 from torch_geometric.loader import DataLoader
 
-from ..config import REPORTS, SEEDS
+from ..config import RESULTS, SEEDS
 from ..splits import load_benchmark
 from .model import WordSequenceGAT
 from .representation import encode_email, fit_vocabulary
+
+TABLES = RESULTS / "tables"
 
 
 def set_seed(seed: int) -> None:
@@ -126,8 +128,8 @@ def run_benchmark(df: pd.DataFrame | None = None, *, epochs: int = 80,
 
 def main() -> None:
     results = run_benchmark()
-    REPORTS.mkdir(parents=True, exist_ok=True)
-    output = REPORTS / "graph_gat_results.csv"
+    TABLES.mkdir(parents=True, exist_ok=True)
+    output = TABLES / "graph_gat_results.csv"
     results.to_csv(output, index=False, encoding="utf-8-sig")
     metric_columns = ["acc", "macro_f1", "phish_p", "phish_r", "phish_f1", "auc", "FP", "FN"]
     summary = results[metric_columns].agg(["mean", "std"]).T
